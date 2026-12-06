@@ -1,9 +1,9 @@
 ---
-name: start
-description: Starts a work session on a project by reading the project note in the second brain vault, the latest checkpoint and the decisions, so the session knows where it left off. Use when the user says /start or asks to load a project's context at the beginning of a session.
+name: brain-start
+description: Starts a work session on a project by reading the project note in the second brain vault, the latest checkpoint and the decisions, so the session knows where it left off. Use when the user says /brain-start or asks to load a project's context at the beginning of a session.
 argument-hint: "[project]"
 ---
-# /start
+# /brain-start
 
 Requested project: $ARGUMENTS (if none was given, use the project of the current folder).
 

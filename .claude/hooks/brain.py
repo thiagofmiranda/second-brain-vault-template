@@ -131,7 +131,7 @@ def hook_session_start(event: dict, cfg: dict) -> None:
             text = text[:MAX_CHECKPOINT_CHARS] + "\n[... truncated; read the whole file if needed]"
         lines += [f"Latest checkpoint ({info['checkpoint']}):", text]
     else:
-        lines.append("No checkpoint for this project yet; run /end when wrapping up to create one.")
+        lines.append("No checkpoint for this project yet; run /brain-end when wrapping up to create one.")
     lines.append(
         "After each milestone (decision, finished task, discovery), update that checkpoint "
         "in a few lines: done, pending, next step."

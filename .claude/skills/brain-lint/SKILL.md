@@ -1,8 +1,8 @@
 ---
-name: lint
-description: Weekly review of the second brain vault - broken links, orphan notes, duplicates, contradictions, incomplete frontmatter, stale notes and missing connections. Use when the user says /lint or asks for a vault review.
+name: brain-lint
+description: Weekly review of the second brain vault - broken links, orphan notes, duplicates, contradictions, incomplete frontmatter, stale notes and missing connections. Use when the user says /brain-lint or asks for a vault review.
 ---
-# /lint
+# /brain-lint
 
 1. Find the vault: the current folder if it has `index.md`; otherwise the `vault` field of `python ~/.claude/second-brain/brain.py where` (or `python3`).
 2. Run `python ~/.claude/second-brain/brain.py lint <vault>`. Without spending reading tokens, it lists broken links, orphan notes, notes missing from the index, incomplete frontmatter, duplicate titles, notes untouched for more than 180 days and items in the inbox.

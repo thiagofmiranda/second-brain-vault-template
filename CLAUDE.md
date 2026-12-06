@@ -43,5 +43,5 @@ Write notes in the language set in `personal-rules.md`. If it does not say, use 
 
 ## Commands
 
-`/inbox`, `/start <project>`, `/resume`, `/end`, `/lint`.
+`/brain-inbox`, `/brain-start <project>`, `/brain-resume`, `/brain-end`, `/brain-lint`.
 The script `python ~/.claude/second-brain/brain.py` (or `python3`) has `where` (which vault and project apply to a folder) and `lint` (mechanical review).

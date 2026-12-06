@@ -1,13 +1,13 @@
 ---
-name: end
-description: Closes a work session in the second brain by writing the project checkpoint (done, pending, decisions, next step) and updating the project note and the journal. Use when the user says /end or that they are wrapping up the session.
+name: brain-end
+description: Closes a work session in the second brain by writing the project checkpoint (done, pending, decisions, next step) and updating the project note and the journal. Use when the user says /brain-end or that they are wrapping up the session.
 argument-hint: "[project]"
 ---
-# /end
+# /brain-end
 
 Requested project: $ARGUMENTS (if none was given, use the project of the current folder).
 
-1. Run `python ~/.claude/second-brain/brain.py where` (or `python3`) to get `vault` and `project`. If the project has no note, offer to create it as in `/start` before continuing.
+1. Run `python ~/.claude/second-brain/brain.py where` (or `python3`) to get `vault` and `project`. If the project has no note, offer to create it as in `/brain-start` before continuing.
 2. Based on this conversation, rewrite `sessions/<project>/checkpoint.md` (template `templates/session.md`), at most 30 lines:
    - **Done**: what this session did;
    - **Pending**: what is still open;

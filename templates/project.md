@@ -18,7 +18,7 @@ What this project wants to achieve, in two or three sentences.
 
 ## Current state
 
-Updated by `/end`. Two to four lines.
+Updated by `/brain-end`. Two to four lines.
 
 ## Decisions
 

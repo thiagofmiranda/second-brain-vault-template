@@ -20,7 +20,7 @@ wiki/people/              relationship context, not a dossier
 sessions/<project>/       checkpoint.md (current state) and log.md (hooks)
 journal/                  daily log of what changed
 templates/                note, concept, project, session, person
-.claude/skills/           /inbox, /start, /resume, /end, /lint
+.claude/skills/           /brain-inbox, /brain-start, /brain-resume, /brain-end, /brain-lint
 .claude/hooks/brain.py    hooks (SessionStart, PreCompact, SessionEnd) + where + lint
 .claude/settings.example.json       hook example
 .claude/second-brain.example.json   routing of projects to vaults
@@ -63,7 +63,7 @@ Requirements: [Obsidian](https://obsidian.md), [Claude Code](https://code.claude
    python scripts/install.py --vault personal --enable   # + hooks and the global checkpoint rule
    ```
 
-   The installer copies the skills to `~/.claude/skills/` (so `/start` and `/end` work in any repository, not only inside the vault), the script to `~/.claude/second-brain/brain.py`, and creates `~/.claude/second-brain.json`. With `--enable` it also adds the hooks to `~/.claude/settings.json` (with a backup) and the checkpoint rule to `~/.claude/CLAUDE.md`.
+   The installer copies the skills to `~/.claude/skills/` (so `/brain-start` and `/brain-end` work in any repository, not only inside the vault), the script to `~/.claude/second-brain/brain.py`, and creates `~/.claude/second-brain.json`. With `--enable` it also adds the hooks to `~/.claude/settings.json` (with a backup) and the checkpoint rule to `~/.claude/CLAUDE.md`.
 
 5. **Set your language and personal rules** in `personal-rules.md` at the vault root, for example: `Write all notes in Brazilian Portuguese.` It is the only note Claude treats as instructions.
 
@@ -72,17 +72,17 @@ Requirements: [Obsidian](https://obsidian.md), [Claude Code](https://code.claude
 ## Daily cycle
 
 1. **Capture**: drop anything into `raw/inbox/` (a quick note in Obsidian, pasted text, an article).
-2. **Process**: in Claude Code, inside the vault, run `/inbox`. It creates or updates wiki notes, links them, records dated facts and writes to the journal.
+2. **Process**: in Claude Code, inside the vault, run `/brain-inbox`. It creates or updates wiki notes, links them, records dated facts and writes to the journal.
 3. **Ask**: Claude reads `index.md`, searches, opens only the 2 or 3 right notes and follows links when needed.
-4. **Work on projects**: in the project's repository, `/start` loads where you left off; during the session Claude updates the checkpoint at each milestone; `/end` closes the session.
-5. **If a session dies** (out of tokens, crash): `/resume` reads the latest checkpoint, the hooks' log and `git log`/`git diff` since then.
-6. **Every week**: `/lint` points out broken links, orphans, duplicates, stale notes and contradictions.
+4. **Work on projects**: in the project's repository, `/brain-start` loads where you left off; during the session Claude updates the checkpoint at each milestone; `/brain-end` closes the session.
+5. **If a session dies** (out of tokens, crash): `/brain-resume` reads the latest checkpoint, the hooks' log and `git log`/`git diff` since then.
+6. **Every week**: `/brain-lint` points out broken links, orphans, duplicates, stale notes and contradictions.
 
 ## Checkpoints and hooks
 
 - **Global rule** (`~/.claude/CLAUDE.md`): after each milestone, update `sessions/<project>/checkpoint.md` in a few lines.
 - **SessionStart**: injects the latest checkpoint of the current folder's project (only for projects that already have a note or a checkpoint in the vault).
-- **PreCompact** and **SessionEnd**: append a mechanical line to `sessions/<project>/log.md` (date, event, branch, last commit, pending changes) and commit it. Hooks run shell commands and cannot summarize the conversation; the summary comes from the checkpoint rule and `/end`.
+- **PreCompact** and **SessionEnd**: append a mechanical line to `sessions/<project>/log.md` (date, event, branch, last commit, pending changes) and commit it. Hooks run shell commands and cannot summarize the conversation; the summary comes from the checkpoint rule and `/brain-end`.
 - **Routing**: `~/.claude/second-brain.json` says which vault applies to each folder (for example `~/dev/work` → work vault). Check it with `python ~/.claude/second-brain/brain.py where`.
 - To link a repository to a note, add this line to its `CLAUDE.md`: `Context and history of this project: <vault>/wiki/projects/<name>.md`.
 

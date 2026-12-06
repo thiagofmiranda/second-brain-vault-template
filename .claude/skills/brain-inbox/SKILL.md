@@ -1,9 +1,9 @@
 ---
-name: inbox
+name: brain-inbox
 description: Processes the captures in raw/inbox/ of the second brain vault, turning each one into wiki notes with links, dated facts and a journal entry. Use when the user asks to process the inbox or the captures.
 argument-hint: "[limit, default 10]"
 ---
-# /inbox
+# /brain-inbox
 
 Requested limit: $ARGUMENTS (if none was given, 10 items). Process the items in `raw/inbox/` from oldest to newest.
 

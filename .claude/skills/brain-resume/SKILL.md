@@ -1,9 +1,9 @@
 ---
-name: resume
-description: Resumes a work session that died (out of tokens, crash, compaction) by reading the latest checkpoint in the second brain vault plus git log and git diff since then, rebuilding the state without asking the user to explain again. Use when the user says /resume or that the previous session died.
+name: brain-resume
+description: Resumes a work session that died (out of tokens, crash, compaction) by reading the latest checkpoint in the second brain vault plus git log and git diff since then, rebuilding the state without asking the user to explain again. Use when the user says /brain-resume or that the previous session died.
 argument-hint: "[project]"
 ---
-# /resume
+# /brain-resume
 
 Requested project: $ARGUMENTS (if none was given, use the project of the current folder).
 
