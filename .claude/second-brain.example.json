@@ -1,6 +1,6 @@
 {
   "vaults": {
-    "personal": "~/dev/personal/second-brain/vault-personal"
+    "personal": "~/dev/personal/second-brain/personal-vault"
   },
   "default": "personal",
   "routes": [

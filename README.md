@@ -36,11 +36,11 @@ Requirements: [Obsidian](https://obsidian.md), [Claude Code](https://code.claude
 1. **Create your vault by cloning the template** (don't use GitHub's "Use this template" button: it creates an unrelated history, which makes it hard to pull updates later):
 
    ```bash
-   git clone https://github.com/<user>/second-brain-vault-template.git vault-personal
-   cd vault-personal
+   git clone https://github.com/<user>/second-brain-vault-template.git personal-vault
+   cd personal-vault
    git remote rename origin template
    # create an empty PRIVATE repository and point origin to it
-   git remote add origin https://github.com/<user>/vault-personal.git
+   git remote add origin https://github.com/<user>/personal-vault.git
    ```
 
 2. **(Recommended) Encrypt the content with git-crypt** before writing any note:
@@ -49,7 +49,7 @@ Requirements: [Obsidian](https://obsidian.md), [Claude Code](https://code.claude
    git-crypt init
    # uncomment the git-crypt lines in .gitattributes
    git add .gitattributes && git commit -m "enable git-crypt"
-   git-crypt export-key ~/somewhere-safe/vault-personal.key   # keep it outside the repo (password manager)
+   git-crypt export-key ~/somewhere-safe/personal-vault.key   # keep it outside the repo (password manager)
    ```
 
    Without the key, the content on GitHub is unreadable, including to you. Keep the key in two places.
