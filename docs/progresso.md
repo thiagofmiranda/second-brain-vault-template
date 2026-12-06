@@ -21,4 +21,9 @@
 3. Vault pessoal criado por clone do template (histórico ligado, merge simples).
 4. Roteamento por caminho configurável em `~/.claude/second-brain.json`.
 
-**Próximo passo**: criar o `vault-pessoal` a partir do template, testar o ciclo no Obsidian e publicar o template (perguntar antes).
+**Testes e correções (mesmo dia)**
+- `brain.py` testado num vault de rascunho: roteamento (pessoal/trabalho), SessionStart, PreCompact, SessionEnd com commit, lint e entrada inválida (sempre sai com 0).
+- Correções: lint ignora links dentro de código; `-text` nas linhas do git-crypt (evita conversão de fim de linha em arquivos cifrados); saída UTF-8 no instalador (console do Windows); texto das skills sem argumento.
+- Fluxo de atualização testado: as três correções chegaram ao `vault-pessoal` por `git pull template main` sem conflito.
+
+**Próximo passo**: publicar o template no GitHub (perguntar antes).
