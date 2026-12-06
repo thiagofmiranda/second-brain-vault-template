@@ -8,10 +8,10 @@
 # Pastas de conteúdo do usuário: o template nunca altera esses
 # caminhos, então os merges de atualização do template não conflitam.
 # ------------------------------------------------------------------
-# index.md filter=git-crypt diff=git-crypt
-# regras-pessoais.md filter=git-crypt diff=git-crypt
-# raw/** filter=git-crypt diff=git-crypt
-# wiki/** filter=git-crypt diff=git-crypt
-# sessoes/** filter=git-crypt diff=git-crypt
-# diario/** filter=git-crypt diff=git-crypt
+# index.md filter=git-crypt diff=git-crypt -text
+# regras-pessoais.md filter=git-crypt diff=git-crypt -text
+# raw/** filter=git-crypt diff=git-crypt -text
+# wiki/** filter=git-crypt diff=git-crypt -text
+# sessoes/** filter=git-crypt diff=git-crypt -text
+# diario/** filter=git-crypt diff=git-crypt -text
 # **/.gitkeep !filter !diff
