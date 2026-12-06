@@ -94,7 +94,7 @@ git merge template/main
 python scripts/install.py      # copy the updated skills and script
 ```
 
-The template only touches `CLAUDE.md`, `.claude/`, `templates/`, `scripts/`, `README.md` and config files. Your content lives in `index.md`, `personal-rules.md`, `raw/`, `wiki/`, `sessions/` and `journal/`, which the template never changes after creation. That keeps conflicts rare (and git-crypt does not get in the way). To keep your own `docs/progresso.md` (or any other file) on merges, mark it `merge=ours` in `.gitattributes` and run `git config merge.ours.driver true`.
+The template only touches `CLAUDE.md`, `.claude/`, `templates/`, `scripts/`, `README.md` and config files. Your content lives in `index.md`, `personal-rules.md`, `raw/`, `wiki/`, `sessions/` and `journal/`, which the template never changes after creation. That keeps conflicts rare (and git-crypt does not get in the way). To keep your own `docs/progress.md` (or any other file) on merges, mark it `merge=ours` in `.gitattributes` and run `git config merge.ours.driver true`.
 
 ## Security
 
