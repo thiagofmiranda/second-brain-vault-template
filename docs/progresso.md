@@ -11,4 +11,6 @@
 - Template update flow tested: fixes reached the personal vault through `git pull template main` without conflicts.
 - Translated to English (folders, frontmatter keys, skills, script, docs). Note language is set per vault in `personal-rules.md`.
 
-**Next step**: publish on GitHub.
+- Published at `github.com/thiagofmiranda/second-brain-vault-template` (public, MIT). Full history scanned with gitleaks: no leaks.
+
+**Next step**: phase 2 (brain-core, in `second-brain-infra`).
