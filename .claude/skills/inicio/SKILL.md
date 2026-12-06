@@ -5,7 +5,7 @@ argument-hint: "[projeto]"
 ---
 # /inicio
 
-Projeto: `$ARGUMENTS` (vazio = o projeto do diretório atual).
+Projeto pedido: $ARGUMENTS (se não veio nenhum, use o projeto do diretório atual).
 
 1. Rode `python ~/.claude/second-brain/brain.py onde` (ou `python3`). Use `vault` e `projeto`. Se veio argumento, ele manda: procure `wiki/projetos/<argumento>.md` ou uma nota de projeto com esse alias.
 2. Leia, nesta ordem, só isto:

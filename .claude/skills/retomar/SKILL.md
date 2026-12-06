@@ -5,7 +5,7 @@ argument-hint: "[projeto]"
 ---
 # /retomar
 
-Projeto: `$ARGUMENTS` (vazio = o projeto do diretório atual).
+Projeto pedido: $ARGUMENTS (se não veio nenhum, use o projeto do diretório atual).
 
 1. Rode `python ~/.claude/second-brain/brain.py onde` (ou `python3`) para achar `vault`, `projeto` e `repo`.
 2. Leia `sessoes/<projeto>/checkpoint.md` e guarde a data de `updated`. Leia as últimas 10 linhas de `sessoes/<projeto>/registro.md`: elas mostram quando a sessão caiu (PreCompact, SessionEnd) e o estado do git naquele momento.

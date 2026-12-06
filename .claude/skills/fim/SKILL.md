@@ -5,7 +5,7 @@ argument-hint: "[projeto]"
 ---
 # /fim
 
-Projeto: `$ARGUMENTS` (vazio = o projeto do diretório atual).
+Projeto pedido: $ARGUMENTS (se não veio nenhum, use o projeto do diretório atual).
 
 1. Rode `python ~/.claude/second-brain/brain.py onde` (ou `python3`) para achar `vault` e `projeto`. Se o projeto não tem nota, ofereça criá-la como no `/inicio` antes de continuar.
 2. Com base nesta conversa, reescreva `sessoes/<projeto>/checkpoint.md` (modelo `templates/sessao.md`), no máximo 30 linhas:

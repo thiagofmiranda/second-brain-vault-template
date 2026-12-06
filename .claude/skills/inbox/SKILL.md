@@ -5,7 +5,7 @@ argument-hint: "[limite, padrão 10]"
 ---
 # /inbox
 
-Processa até `$ARGUMENTS` itens de `raw/inbox/` (padrão 10), do mais antigo para o mais novo.
+Limite pedido: $ARGUMENTS (se não veio nenhum, 10 itens). Processe os itens de `raw/inbox/` do mais antigo para o mais novo.
 
 ## Antes
 
