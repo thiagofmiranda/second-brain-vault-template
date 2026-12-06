@@ -1,10 +1,10 @@
 {
   "vaults": {
-    "pessoal": "~/dev/pessoal/second-brain/vault-pessoal"
+    "personal": "~/dev/personal/second-brain/vault-personal"
   },
-  "padrao": "pessoal",
-  "rotas": [
-    { "prefixo": "~/dev/trabalho", "vault": "trabalho" }
+  "default": "personal",
+  "routes": [
+    { "prefix": "~/dev/work", "vault": "work" }
   ],
   "auto_commit": true
 }

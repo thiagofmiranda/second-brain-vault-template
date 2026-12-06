@@ -1,7 +1,7 @@
 {
   "newFileLocation": "folder",
   "newFileFolderPath": "raw/inbox",
-  "attachmentFolderPath": "raw/fontes/anexos",
+  "attachmentFolderPath": "raw/sources/attachments",
   "userIgnoreFilters": [
     "templates/"
   ],

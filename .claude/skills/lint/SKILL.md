@@ -1,14 +1,14 @@
 ---
 name: lint
-description: Revisão semanal do vault do second brain - links quebrados, notas órfãs, duplicatas, contradições, frontmatter incompleto, notas desatualizadas e conexões que faltam. Use quando o usuário disser /lint ou pedir uma revisão do vault.
+description: Weekly review of the second brain vault - broken links, orphan notes, duplicates, contradictions, incomplete frontmatter, stale notes and missing connections. Use when the user says /lint or asks for a vault review.
 ---
 # /lint
 
-1. Descubra o vault: o diretório atual, se tiver `index.md`; senão, o campo `vault` de `python ~/.claude/second-brain/brain.py onde` (ou `python3`).
-2. Rode `python ~/.claude/second-brain/brain.py lint <vault>`. Sem gastar tokens de leitura, ele lista links quebrados, notas órfãs, notas fora do índice, frontmatter incompleto, títulos duplicados, notas paradas há mais de 180 dias e itens no inbox.
-3. Para cada grupo, proponha a correção lendo só as notas apontadas. Procure também:
-   - contradições entre notas do mesmo assunto (por exemplo, fatos com datas ou valores conflitantes);
-   - notas que deveriam se ligar e não se ligam.
-4. Correções óbvias (link com erro de grafia, nota faltando no índice) podem ser feitas direto. Para mudanças em lote, mostre o plano e pergunte antes. Depois: linha no diário e commit só dos arquivos tocados.
-5. Quando a brain-core existir (Fase 2), use a ferramenta `vizinhos` para as conexões sugeridas pelos embeddings.
-6. No vault de trabalho: aponte notas com conhecimento genérico (sem nomes, clientes ou dados internos) que poderiam ser reescritas para o vault pessoal. Só proponha; nada sai sem aprovação do usuário.
+1. Find the vault: the current folder if it has `index.md`; otherwise the `vault` field of `python ~/.claude/second-brain/brain.py where` (or `python3`).
+2. Run `python ~/.claude/second-brain/brain.py lint <vault>`. Without spending reading tokens, it lists broken links, orphan notes, notes missing from the index, incomplete frontmatter, duplicate titles, notes untouched for more than 180 days and items in the inbox.
+3. For each group, propose the fix, reading only the notes it points to. Also look for:
+   - contradictions between notes on the same topic (for example, facts with conflicting dates or values);
+   - notes that should link to each other and do not.
+4. Obvious fixes (a misspelled link, a note missing from the index) can be applied directly. For batch changes, show the plan and ask first. Afterwards: a journal line and a commit of only the files you touched.
+5. Once brain-core exists (phase 2), use the `neighbors` tool for connections suggested by the embeddings.
+6. In a work vault: point out notes with generic knowledge (no names, clients or internal data) that could be rewritten for the personal vault. Only propose; nothing leaves without the user's approval.

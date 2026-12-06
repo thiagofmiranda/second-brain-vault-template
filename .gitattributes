@@ -1,17 +1,17 @@
 * text=auto eol=lf
 
 # ------------------------------------------------------------------
-# git-crypt (só no vault privado). No template, tudo fica comentado.
-# No seu vault: rode `git-crypt init`, descomente as linhas abaixo,
-# faça commit e guarde a chave (`git-crypt export-key`) fora do repo.
+# git-crypt (private vault only). Everything is commented out in the template.
+# In your vault: run `git-crypt init`, uncomment the lines below,
+# commit, and keep the key (`git-crypt export-key`) outside the repo.
 #
-# Pastas de conteúdo do usuário: o template nunca altera esses
-# caminhos, então os merges de atualização do template não conflitam.
+# These are the user's content paths. The template never changes them
+# after creation, so template update merges do not conflict.
 # ------------------------------------------------------------------
 # index.md filter=git-crypt diff=git-crypt -text
-# regras-pessoais.md filter=git-crypt diff=git-crypt -text
+# personal-rules.md filter=git-crypt diff=git-crypt -text
 # raw/** filter=git-crypt diff=git-crypt -text
 # wiki/** filter=git-crypt diff=git-crypt -text
-# sessoes/** filter=git-crypt diff=git-crypt -text
-# diario/** filter=git-crypt diff=git-crypt -text
+# sessions/** filter=git-crypt diff=git-crypt -text
+# journal/** filter=git-crypt diff=git-crypt -text
 # **/.gitkeep !filter !diff

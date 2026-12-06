@@ -1,24 +1,24 @@
 ---
 title: "{{title}}"
 description: 
-tipo: conceito
+type: concept
 tags: []
 aliases: []
-status: ativo
+status: active
 created: {{date:YYYY-MM-DD}}
 updated: {{date:YYYY-MM-DD}}
-confiavel: true
+trusted: true
 ---
 # {{title}}
 
-Definição em duas ou três frases.
+Definition in two or three sentences.
 
-## Detalhes
+## Details
 
-## Exemplos
+## Examples
 
-## Relacionado
+## Related
 
 - 
 
-## Fatos
+## Facts

@@ -1,20 +1,20 @@
 ---
 title: "{{title}}"
 description: 
-tipo: conceito
+type: concept
 tags: []
 aliases: []
-status: ativo
+status: active
 created: {{date:YYYY-MM-DD}}
 updated: {{date:YYYY-MM-DD}}
-confiavel: true
+trusted: true
 ---
 # {{title}}
 
-Uma ideia por nota, em poucas linhas.
+One idea per note, in a few lines.
 
-## Relacionado
+## Related
 
 - 
 
-## Fatos
+## Facts

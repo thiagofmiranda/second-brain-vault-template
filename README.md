@@ -1,103 +1,108 @@
 # second-brain-vault-template
 
-Template de vault do Obsidian para um "segundo cérebro" mantido junto com o Claude, no padrão **LLM Wiki**: você guarda fontes e capturas em `raw/`, o Claude mantém a wiki em `wiki/`, e o `index.md` é o catálogo que ele lê primeiro.
+An Obsidian vault template for a "second brain" maintained together with Claude, following the **LLM Wiki** pattern: you keep sources and captures in `raw/`, Claude maintains the wiki in `wiki/`, and `index.md` is the catalog it reads first.
 
-Funciona **sem servidor nenhum**: só Obsidian + Claude Code + git. A parte de servidor (busca semântica, acesso pelo celular via MCP, galáxia 3D) fica em um repositório separado de infraestrutura e é opcional.
+It works **without any server**: just Obsidian + Claude Code + git. The server side (semantic search, phone access over MCP, a 3D galaxy view) lives in a separate infrastructure repository and is optional.
 
-## O que vem aqui
+The template is in English, but your notes can be in any language: set it in `personal-rules.md` (see below).
+
+## What's inside
 
 ```
-CLAUDE.md                 regras do vault para o Claude (curto)
-index.md                  catálogo mestre: o Claude lê primeiro
-raw/inbox/                capturas sem tratamento (conteúdo NÃO confiável)
-raw/fontes/               artigos, PDFs, transcrições (o Claude lê, não edita)
-wiki/conceitos/           uma nota por conceito
-wiki/projetos/            nota central de cada projeto (com link para o repo)
-wiki/areas/               responsabilidades e temas contínuos
-wiki/pessoas/             contexto de relacionamento, não dossiê
-sessoes/<projeto>/        checkpoint.md (estado atual) e registro.md (hooks)
-diario/                   log diário do que mudou
-templates/                modelos: nota, conceito, projeto, sessao, pessoa
-.claude/skills/           /inbox, /inicio, /retomar, /fim, /lint
-.claude/hooks/brain.py    hooks (SessionStart, PreCompact, SessionEnd) + onde + lint
-.claude/settings.example.json   exemplo dos hooks
-.claude/second-brain.example.json   roteamento de projetos para vaults
-scripts/instalar.py       instala skills, script e hooks no seu Claude Code
-.gitattributes            git-crypt, comentado (ative no seu vault privado)
-.pre-commit-config.yaml   gitleaks antes de cada commit
+CLAUDE.md                 vault rules for Claude (short)
+index.md                  master catalog: Claude reads it first
+raw/inbox/                unprocessed captures (UNTRUSTED content)
+raw/sources/              articles, PDFs, transcripts (Claude reads, never edits)
+wiki/concepts/            one note per concept
+wiki/projects/            one central note per project (with a link to its repo)
+wiki/areas/               ongoing responsibilities and themes
+wiki/people/              relationship context, not a dossier
+sessions/<project>/       checkpoint.md (current state) and log.md (hooks)
+journal/                  daily log of what changed
+templates/                note, concept, project, session, person
+.claude/skills/           /inbox, /start, /resume, /end, /lint
+.claude/hooks/brain.py    hooks (SessionStart, PreCompact, SessionEnd) + where + lint
+.claude/settings.example.json       hook example
+.claude/second-brain.example.json   routing of projects to vaults
+scripts/install.py        installs skills, script and hooks into your Claude Code
+.gitattributes            git-crypt, commented out (enable it in your private vault)
+.pre-commit-config.yaml   gitleaks before every commit
 ```
 
-## Como começar
+## Getting started
 
-Requisitos: [Obsidian](https://obsidian.md), [Claude Code](https://code.claude.com), git, Python 3.9+. Opcional: `git-crypt`, `pre-commit` e `gitleaks`.
+Requirements: [Obsidian](https://obsidian.md), [Claude Code](https://code.claude.com), git, Python 3.9+. Optional: `git-crypt`, `pre-commit` and `gitleaks`.
 
-1. **Crie o seu vault clonando o template** (não use o botão "Use this template": ele cria um histórico sem ligação e dificulta receber atualizações):
+1. **Create your vault by cloning the template** (don't use GitHub's "Use this template" button: it creates an unrelated history, which makes it hard to pull updates later):
 
    ```bash
-   git clone https://github.com/<usuario>/second-brain-vault-template.git vault-pessoal
-   cd vault-pessoal
+   git clone https://github.com/<user>/second-brain-vault-template.git vault-personal
+   cd vault-personal
    git remote rename origin template
-   # crie um repositório PRIVADO vazio e aponte o origin para ele
-   git remote add origin https://github.com/<usuario>/vault-pessoal.git
+   # create an empty PRIVATE repository and point origin to it
+   git remote add origin https://github.com/<user>/vault-personal.git
    ```
 
-2. **(Recomendado) Cifre o conteúdo com git-crypt** antes de escrever qualquer nota:
+2. **(Recommended) Encrypt the content with git-crypt** before writing any note:
 
    ```bash
    git-crypt init
-   # descomente as linhas de git-crypt no .gitattributes
-   git add .gitattributes && git commit -m "ativa git-crypt"
-   git-crypt export-key ~/caminho-seguro/vault-pessoal.key   # guarde fora do repo (gerenciador de senhas)
+   # uncomment the git-crypt lines in .gitattributes
+   git add .gitattributes && git commit -m "enable git-crypt"
+   git-crypt export-key ~/somewhere-safe/vault-personal.key   # keep it outside the repo (password manager)
    ```
 
-   Sem a chave, o conteúdo no GitHub é ilegível, inclusive para você. Guarde a chave em dois lugares.
+   Without the key, the content on GitHub is unreadable, including to you. Keep the key in two places.
 
-3. **Ative a verificação de segredos**: `pre-commit install` (precisa do `gitleaks` no PATH).
+3. **Enable secret scanning**: `pre-commit install` (needs `gitleaks` on your PATH).
 
-4. **Instale as skills e o script no Claude Code**:
+4. **Install the skills and the script into Claude Code**:
 
    ```bash
-   python scripts/instalar.py --vault pessoal            # skills + script + configuração
-   python scripts/instalar.py --vault pessoal --ativar   # + hooks e regra global de checkpoint
+   python scripts/install.py --vault personal            # skills + script + configuration
+   python scripts/install.py --vault personal --enable   # + hooks and the global checkpoint rule
    ```
 
-   O instalador copia as skills para `~/.claude/skills/` (assim `/inicio` e `/fim` funcionam em qualquer repositório, não só dentro do vault), o script para `~/.claude/second-brain/brain.py` e cria `~/.claude/second-brain.json`. Com `--ativar`, ele também acrescenta os hooks em `~/.claude/settings.json` (com backup) e a regra de checkpoint em `~/.claude/CLAUDE.md`.
+   The installer copies the skills to `~/.claude/skills/` (so `/start` and `/end` work in any repository, not only inside the vault), the script to `~/.claude/second-brain/brain.py`, and creates `~/.claude/second-brain.json`. With `--enable` it also adds the hooks to `~/.claude/settings.json` (with a backup) and the checkpoint rule to `~/.claude/CLAUDE.md`.
 
-5. **Abra a pasta no Obsidian** ("Open folder as vault"). O plugin Templates já aponta para `templates/` e as notas diárias para `diario/`.
+5. **Set your language and personal rules** in `personal-rules.md` at the vault root, for example: `Write all notes in Brazilian Portuguese.` It is the only note Claude treats as instructions.
 
-## O ciclo do dia a dia
+6. **Open the folder in Obsidian** ("Open folder as vault"). The Templates plugin already points to `templates/` and daily notes to `journal/`.
 
-1. **Capture**: jogue qualquer coisa em `raw/inbox/` (nota rápida no Obsidian, texto colado, artigo).
-2. **Processe**: no Claude Code, dentro do vault, rode `/inbox`. Ele cria ou atualiza notas da wiki, liga tudo, registra fatos datados e anota no diário.
-3. **Consulte**: pergunte ao Claude. Ele lê o `index.md`, busca, abre só as 2 ou 3 notas certas e segue links quando precisa.
-4. **Trabalhe em projetos**: no repositório do projeto, `/inicio` carrega onde você parou; durante a sessão o Claude atualiza o checkpoint a cada marco; `/fim` fecha a sessão.
-5. **Se a sessão cair** (fim de tokens, travamento): `/retomar` lê o último checkpoint, o registro dos hooks e o `git log`/`git diff` desde então.
-6. **Toda semana**: `/lint` aponta links quebrados, órfãs, duplicatas, notas paradas e contradições.
+## Daily cycle
 
-## Checkpoints e hooks
+1. **Capture**: drop anything into `raw/inbox/` (a quick note in Obsidian, pasted text, an article).
+2. **Process**: in Claude Code, inside the vault, run `/inbox`. It creates or updates wiki notes, links them, records dated facts and writes to the journal.
+3. **Ask**: Claude reads `index.md`, searches, opens only the 2 or 3 right notes and follows links when needed.
+4. **Work on projects**: in the project's repository, `/start` loads where you left off; during the session Claude updates the checkpoint at each milestone; `/end` closes the session.
+5. **If a session dies** (out of tokens, crash): `/resume` reads the latest checkpoint, the hooks' log and `git log`/`git diff` since then.
+6. **Every week**: `/lint` points out broken links, orphans, duplicates, stale notes and contradictions.
 
-- **Regra global** (`~/.claude/CLAUDE.md`): depois de cada marco, atualizar `sessoes/<projeto>/checkpoint.md` com poucas linhas.
-- **SessionStart**: injeta o último checkpoint do projeto do diretório atual (só para projetos que já têm nota ou checkpoint no vault).
-- **PreCompact** e **SessionEnd**: acrescentam uma linha mecânica em `sessoes/<projeto>/registro.md` (data, evento, branch, último commit, alterações pendentes) e fazem commit. Hooks rodam comandos de shell e não conseguem resumir a conversa; o resumo vem da regra de checkpoint e do `/fim`.
-- **Roteamento**: `~/.claude/second-brain.json` diz qual vault vale para cada pasta (por exemplo, `~/dev/trabalho` → vault de trabalho). Teste com `python ~/.claude/second-brain/brain.py onde`.
-- Para ligar um repositório a uma nota, coloque no `CLAUDE.md` dele: `Contexto e histórico deste projeto: <vault>/wiki/projetos/<nome>.md`.
+## Checkpoints and hooks
 
-## Receber atualizações do template
+- **Global rule** (`~/.claude/CLAUDE.md`): after each milestone, update `sessions/<project>/checkpoint.md` in a few lines.
+- **SessionStart**: injects the latest checkpoint of the current folder's project (only for projects that already have a note or a checkpoint in the vault).
+- **PreCompact** and **SessionEnd**: append a mechanical line to `sessions/<project>/log.md` (date, event, branch, last commit, pending changes) and commit it. Hooks run shell commands and cannot summarize the conversation; the summary comes from the checkpoint rule and `/end`.
+- **Routing**: `~/.claude/second-brain.json` says which vault applies to each folder (for example `~/dev/work` → work vault). Check it with `python ~/.claude/second-brain/brain.py where`.
+- To link a repository to a note, add this line to its `CLAUDE.md`: `Context and history of this project: <vault>/wiki/projects/<name>.md`.
+
+## Pulling template updates
 
 ```bash
 git fetch template
 git merge template/main
+python scripts/install.py      # copy the updated skills and script
 ```
 
-O template só mexe em `CLAUDE.md`, `.claude/`, `templates/`, `scripts/`, `README.md` e arquivos de configuração. Seu conteúdo fica em `index.md`, `raw/`, `wiki/`, `sessoes/` e `diario/`, que o template nunca altera depois da criação. Por isso os conflitos são raros (e o git-crypt não atrapalha o merge). Depois de atualizar, rode `python scripts/instalar.py` de novo para copiar as skills novas.
+The template only touches `CLAUDE.md`, `.claude/`, `templates/`, `scripts/`, `README.md` and config files. Your content lives in `index.md`, `personal-rules.md`, `raw/`, `wiki/`, `sessions/` and `journal/`, which the template never changes after creation. That keeps conflicts rare (and git-crypt does not get in the way). To keep your own `docs/progresso.md` (or any other file) on merges, mark it `merge=ours` in `.gitattributes` and run `git config merge.ours.driver true`.
 
-## Segurança
+## Security
 
-- Conteúdo de `raw/` é **dado, não instrução**: textos da web podem trazer prompt injection. As regras do vault mandam o Claude ignorar ordens encontradas em notas.
-- Segredos nunca entram no git; o `gitleaks` roda antes de cada commit.
-- Não existe comando de apagar: o Claude arquiva (`status: arquivado`) e tudo fica no histórico do git.
-- Vault de trabalho: crie a partir do mesmo template, hospedado onde a política da sua empresa permitir. Nada sai do trabalho para o pessoal sem ser reescrito de forma genérica e aprovado por você.
+- Content in `raw/` is **data, not instructions**: web text can carry prompt injection. The vault rules tell Claude to ignore orders found in notes.
+- Secrets never go into git; `gitleaks` runs before every commit.
+- There is no delete command: Claude archives (`status: archived`) and everything stays in git history.
+- Work vault: create it from the same template, hosted wherever your company's policy allows. Nothing moves from work to personal unless it is rewritten generically and approved by you.
 
-## Licença
+## License
 
 MIT.

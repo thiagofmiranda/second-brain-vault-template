@@ -1,22 +1,22 @@
 ---
-title: Índice
-description: Catálogo mestre do vault; o Claude lê este arquivo primeiro
-tags: [indice]
-status: ativo
+title: Index
+description: Master catalog of the vault; Claude reads this file first
+tags: [index]
+status: active
 created: 2026-12-06
 updated: 2026-12-06
 ---
-# Índice
+# Index
 
-> Catálogo mestre. Uma linha por nota: `- [[nome-da-nota]]: descrição curta`.
-> O Claude mantém este arquivo; notas novas entram aqui ou numa nota de área ou projeto.
+> Master catalog. One line per note: `- [[note-name]]: short description`.
+> Claude maintains this file; new notes go here or in an area or project note.
 
-## Projetos
+## Projects
 
-## Áreas
+## Areas
 
-## Conceitos
+## Concepts
 
-## Pessoas
+## People
 
-## Fontes
+## Sources
