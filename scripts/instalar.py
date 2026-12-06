@@ -30,6 +30,12 @@ MARCA_INICIO = "<!-- second-brain:inicio -->"
 MARCA_FIM = "<!-- second-brain:fim -->"
 EVENTOS = {"SessionStart": "session-start", "PreCompact": "pre-compact", "SessionEnd": "session-end"}
 
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 
 def copiar_skills() -> list[str]:
     copiadas = []
