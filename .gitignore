@@ -1,0 +1,18 @@
+# Obsidian: estado local da interface e dados de plugins (podem ter tokens)
+.obsidian/workspace*.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+.trash/
+
+# Claude Code: configurações locais
+.claude/settings.local.json
+
+# Segredos e chaves
+.env
+*.key
+*.pem
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

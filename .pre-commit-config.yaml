@@ -1,0 +1,12 @@
+# Verificação de segredos antes de cada commit.
+# Requer o gitleaks instalado no sistema (https://github.com/gitleaks/gitleaks).
+# Ativar no repositório: pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (segredos)
+        entry: gitleaks git --pre-commit --staged --redact --verbose
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

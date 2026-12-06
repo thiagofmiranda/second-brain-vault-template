@@ -1,0 +1,10 @@
+{
+  "vaults": {
+    "pessoal": "~/dev/pessoal/second-brain/vault-pessoal"
+  },
+  "padrao": "pessoal",
+  "rotas": [
+    { "prefixo": "~/dev/trabalho", "vault": "trabalho" }
+  ],
+  "auto_commit": true
+}
